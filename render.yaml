@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: skillbridge-demo
+    name: skillbridge-grihithag
     runtime: node
     plan: free
     region: oregon
