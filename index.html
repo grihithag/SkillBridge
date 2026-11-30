@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Bridge | Learn, Teach, Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <h1 class="nav-logo">Skill Bridge</h1>
+        <ul class="nav-menu">
+            <li><a href="#profile">Create Profile</a></li>
+            <li><a href="#search">Search</a></li>
+            <li><a href="#users">Users</a></li>
+            <li><a href="#verification">Verification</a></li>
+            <li><a href="#sessions">Sessions</a></li>
+            <li><a href="#chat">Chat</a></li>
+            <li><a href="#report">Safety</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">Skill Bridge</span>
+            <h1>Learn new skills. Share your knowledge.</h1>
+            <p>Connect with learners and teachers around the world in a beautiful, easy-to-use experience.</p>
+            <div class="hero-actions">
+                <a href="#profile" class="btn btn-primary">Create Profile</a>
+                <a href="#users" class="btn btn-secondary">Browse Users</a>
+            </div>
+        </div>
+        <div class="hero-cards">
+            <div class="hero-card hero-card-blue">
+                <h3>Teach globally</h3>
+                <p>Share your top skills with learners in your category.</p>
+            </div>
+            <div class="hero-card hero-card-green">
+                <h3>Find the perfect match</h3>
+                <p>Search by category, level, and location.</p>
+            </div>
+            <div class="hero-card hero-card-purple">
+                <h3>Chat instantly</h3>
+                <p>Start a quick conversation with any available user.</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <p id="appStatus" class="app-status" role="status" aria-live="polite"></p>
+    <section id="profile" class="section-card profile">
+        <div class="section-heading">
+            <h2>Create Profile</h2>
+            <p class="section-subtitle">Build your teaching and learning profile in seconds.</p>
+        </div>
+        <form class="profile-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="profilePic">Profile Picture</label>
+                    <input type="url" id="profilePic" placeholder="Image URL (optional)">
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Your Location">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="teachCategory">Category to Teach</label>
+                    <select id="teachCategory" required>
+                        <option value="">Select Category to Teach</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Design">Design</option>
+                        <option value="Languages">Languages</option>
+                        <option value="Music">Music</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="teach">Skill to Teach</label>
+                    <input type="text" id="teach" placeholder="Skill you can teach" required>
+                </div>
+                <div class="form-group">
+                    <label for="teachLevel">Experience Level</label>
+                    <select id="teachLevel">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Expert">Expert</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="learnCategory">Category to Learn</label>
+                    <select id="learnCategory" required>
+                        <option value="">Select Category to Learn</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Design">Design</option>
+                        <option value="Languages">Languages</option>
+                        <option value="Music">Music</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="learn">Skill to Learn</label>
+                    <input type="text" id="learn" placeholder="Skill you want to learn" required>
+                </div>
+                <div class="form-group">
+                    <label for="learnLevel">Learning Level</label>
+                    <select id="learnLevel">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Expert">Expert</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" id="addButton" onclick="addUser()" class="btn btn-primary">Add Profile</button>
+        </form>
+    </section>
+
+    <section id="search" class="section-card search">
+        <div class="section-heading">
+            <h2>Find Skills</h2>
+            <p class="section-subtitle">Filter available profiles with ease.</p>
+        </div>
+        <div class="search-form">
+            <input type="text" id="searchInput" placeholder="Search by name, skill, category, level, or location...">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Programming">Programming</option>
+                <option value="Design">Design</option>
+                <option value="Languages">Languages</option>
+                <option value="Music">Music</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="button" onclick="searchSkill()" class="btn btn-secondary">Search</button>
+        </div>
+    </section>
+
+    <section id="users" class="section-card users">
+        <div class="section-heading">
+            <h2>Available Users</h2>
+            <p class="section-subtitle">Browse talent by skill, category, and level.</p>
+        </div>
+        <div id="userList"></div>
+    </section>
+</main>
+
+<section id="verification" class="section-card">
+    <div class="section-heading">
+        <h2>Student Marksheets Verification</h2>
+        <p class="section-subtitle">Create an account to submit a marksheet privately for review. Only you and authorized administrators can access your uploaded file.</p>
+        <p class="safety-notice">Accepted files: PDF, JPG, or PNG, up to 5 MB. Do not upload documents that are not yours. Files are stored on this server; only upload if you trust its operator. The server owner must configure an administrator before submissions can be reviewed.</p>
+    </div>
+    <div id="accountForms" class="account-forms">
+        <form class="account-card" onsubmit="registerAccount(event)">
+            <h3>Create Student Account</h3>
+            <label for="accountName">Full name</label>
+            <input id="accountName" type="text" maxlength="100" autocomplete="name" required>
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" maxlength="254" autocomplete="email" required>
+            <label for="registerPassword">Password (12–128 characters)</label>
+            <input id="registerPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+        <form class="account-card" onsubmit="loginAccount(event)">
+            <h3>Sign In</h3>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" autocomplete="username" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+            <button type="submit" class="btn btn-secondary">Sign In</button>
+        </form>
+    </div>
+    <div id="verificationDashboard" hidden>
+        <div class="account-summary">
+            <p id="accountSummary"></p>
+            <button type="button" class="btn btn-secondary" onclick="logoutAccount()">Sign Out</button>
+        </div>
+        <div id="studentVerification">
+            <h3>Submit a Marksheet</h3>
+            <form id="marksheetUploadForm" class="upload-form" onsubmit="uploadMarksheet(event)">
+                <label for="marksheetFile">Choose a PDF, JPG, or PNG file (max 5 MB)</label>
+                <input id="marksheetFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+                <button type="submit" class="btn btn-primary">Upload for Verification</button>
+            </form>
+            <h3>Your Submissions</h3>
+            <div id="myMarksheetList" class="record-list"></div>
+        </div>
+        <div id="adminVerification" hidden>
+            <h3>Administrator Review Queue</h3>
+            <div id="adminMarksheetList" class="record-list"></div>
+        </div>
+    </div>
+</section>
+
+<section id="sessions" class="section-card">
+    <div class="section-heading">
+        <h2>Learning Session Log</h2>
+        <p class="section-subtitle">Record a completed or planned learning session. This stores session details only—no audio or video is recorded.</p>
+    </div>
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="sessionTeacher">Teacher</label>
+            <select id="sessionTeacher" required>
+                <option value="">Select teacher profile</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="sessionLearner">Learner</label>
+            <select id="sessionLearner" required>
+                <option value="">Select learner profile</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="sessionSkill">Skill or topic</label>
+            <input id="sessionSkill" type="text" maxlength="200" placeholder="e.g. JavaScript basics" required>
+        </div>
+        <div class="form-group">
+            <label for="sessionDate">Date and time</label>
+            <input id="sessionDate" type="datetime-local" required>
+        </div>
+        <div class="form-group">
+            <label for="sessionDuration">Duration (minutes)</label>
+            <input id="sessionDuration" type="number" min="1" max="1440" value="60" required>
+        </div>
+        <div class="form-group">
+            <label for="sessionNotes">Notes (optional)</label>
+            <textarea id="sessionNotes" maxlength="2000" rows="3" placeholder="Keep notes focused on learning progress."></textarea>
+        </div>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="recordSession()">Save Session</button>
+    <div id="sessionList" class="record-list" aria-live="polite"></div>
+</section>
+
+<section id="chat" class="chat-section section-card">
+    <div class="section-heading">
+        <h2>Chat</h2>
+        <p class="section-subtitle">Pick a user and start a conversation instantly.</p>
+    </div>
+    <select id="chatPartner" onchange="selectChatPartner()">
+        <option value="">Select User to Chat</option>
+    </select>
+    <div id="chatBox"></div>
+    <input type="text" id="message" placeholder="Type message...">
+    <button type="button" onclick="sendMessage()" class="btn btn-primary">Send</button>
+</section>
+
+<section id="report" class="section-card">
+    <div class="section-heading">
+        <h2>Safety &amp; Report an Issue</h2>
+        <p class="section-subtitle">Report harassment, harmful content, or other concerns. Please share only information needed to understand what happened.</p>
+        <p class="safety-notice">If you are in immediate danger, contact your local emergency services. Reports are saved, but this demo has no moderation workflow or staffed team.</p>
+    </div>
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="reporterProfile">Your profile (optional)</label>
+            <select id="reporterProfile">
+                <option value="">Submit without selecting a profile</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="reportedProfile">Profile you are reporting</label>
+            <select id="reportedProfile" required>
+                <option value="">Select a profile</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="reportCategory">Issue type</label>
+            <select id="reportCategory" required>
+                <option value="">Select issue type</option>
+                <option value="Harassment or bullying">Harassment or bullying</option>
+                <option value="Inappropriate messages or content">Inappropriate messages or content</option>
+                <option value="Discrimination or hate speech">Discrimination or hate speech</option>
+                <option value="Threats or safety concern">Threats or safety concern</option>
+                <option value="Spam or scam">Spam or scam</option>
+                <option value="Impersonation or fake profile">Impersonation or fake profile</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="incidentDate">When did it happen? (optional)</label>
+            <input id="incidentDate" type="datetime-local">
+        </div>
+    </div>
+    <div class="form-group report-details">
+        <label for="reportDetails">What happened?</label>
+        <textarea id="reportDetails" maxlength="5000" rows="5" placeholder="Include relevant details. Avoid passwords, financial information, or other sensitive data." required></textarea>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="submitReport()">Submit Report</button>
+</section>
+
+<!-- AI CHATBOT -->
+<section class="section-card">
+    <h2>AI Assistant</h2>
+    <div id="aiChatBox" style="height:200px; overflow:auto; background:#111; padding:10px;"></div>
+    <input type="text" id="aiInput" placeholder="Ask something...">
+    <button onclick="sendAIMessage()">Ask AI</button>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="section-card">
+    <h2>Your Certificates</h2>
+    <div id="certificateList"></div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Skill Bridge. Connecting learners and teachers worldwide.</p>
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
