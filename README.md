@@ -16,6 +16,12 @@ Open [http://localhost:3000](http://localhost:3000). For development with automa
 
 The server creates `data/skillbridge.json` on first run. This file is excluded from Git. Back it up to preserve locally stored app data.
 
+## Render demo deployment
+
+The repository includes a Render Blueprint in `render.yaml`. In the Render dashboard, create a new Blueprint from `grihithag/SkillBridge` and deploy the `skillbridge-demo` service.
+
+This Blueprint uses Render's free web-service plan without a persistent disk. App data and uploaded files can be lost when the service restarts or redeploys. The demo has no administrator configured, so marksheet submissions will remain unreviewed. Do not upload real marksheets or sensitive records.
+
 ## API
 
 - `GET /api/health` — server health
